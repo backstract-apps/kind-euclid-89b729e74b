@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: kind-euclid-89b729e74b-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-42c8ea-coll-aeafb3cf9ed6424ea45550a93a555fd4/ # e.g. /infallible-naveen-... kind-euclid-89b729e74b/
+  scaleTargetRef:
+    name: kind-euclid-89b729e74b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: kind-euclid-89b729e74b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
